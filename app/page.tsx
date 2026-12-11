@@ -407,14 +407,14 @@ export default function Home() {
               Software Developer
             </span>
             <h1 className="font-display text-4xl font-medium leading-[1.1] sm:text-5xl">
-              Alan builds <span className="font-accent text-5xl font-normal italic text-accent sm:text-6xl">systems</span>{" "}
-              that sense the world.
+              I build software, train models, and wire up hardware.
             </h1>
             <p className="max-w-[48ch] text-[1.05rem] leading-7 text-ink-soft">
               Computer Science student at Stony Brook University (GPA 3.6,
-              2023–2027), working across hardware, computer vision, and LLMs —
-              training the models, writing the firmware, and shipping the
-              interface around them.
+              2023–2027). Most of my projects sit at the intersection of
+              hardware and machine learning — I built a WiFi sensor that
+              detects people through walls, and I'm currently shipping a
+              full-stack healthcare platform at NourishAI.
             </p>
             <SignalTrace />
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -616,9 +616,9 @@ export default function Home() {
         <section id="contact" className="py-16 sm:py-24">
           <Reveal>
             <SectionIntro
-              eyebrow="Get in touch"
-              title="Let's build something"
-              subtitle="Open to software and ML engineering roles — reach out directly or find me online."
+              eyebrow="Contact"
+              title="Get in touch"
+              subtitle="Open to software and ML engineering roles."
             />
           </Reveal>
           <Reveal>
@@ -645,7 +645,7 @@ export default function Home() {
         {/* Footer */}
         <footer className="flex flex-col items-center gap-2 border-t border-border py-10 text-center">
           <p className="font-display text-sm font-medium">{contact.name}</p>
-          <p className="text-xs text-ink-soft">Built to be read, not rendered. © 2026</p>
+          <p className="text-xs text-ink-soft">© 2026</p>
         </footer>
       </div>
     </div>
