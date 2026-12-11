@@ -447,8 +447,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto flex w-full max-w-xs flex-col items-center gap-3 md:max-w-sm">
-            <Panel className="overflow-hidden p-3">
+          <div className="mx-auto flex w-full max-w-xs flex-col gap-3 md:max-w-sm">
+            <Panel className="w-full overflow-hidden p-3">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
                 <Image
                   src="/IMG_0616.jpeg"
