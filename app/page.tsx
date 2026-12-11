@@ -410,14 +410,23 @@ export default function Home() {
               Software Developer
             </span>
             <h1 className="font-display text-4xl font-medium leading-[1.1] sm:text-5xl">
-              I build software, train models, and wire up hardware.
+              I build software, computer vision, and the hardware behind it.
             </h1>
             <p className="max-w-[48ch] text-[1.05rem] leading-7 text-ink-soft">
-              Computer Science student at Stony Brook University (GPA 3.6,
-              2023–2027). Most of my projects sit at the intersection of
-              hardware and machine learning — I built a WiFi sensor that
-              detects people through walls, and I'm currently shipping a
-              full-stack healthcare platform at NourishAI.
+              Computer Science student at Stony Brook University. I build
+              things because I want to use them — a WiFi sensor that detects
+              people through walls, a real-time computer vision system for
+              flagging unsafe behavior, an app a few friends and I built so
+              group plans actually happen. Most of it started as a hackathon
+              weekend or a &quot;this should exist&quot; idea.
+            </p>
+            <p className="max-w-[48ch] text-[1.05rem] leading-7 text-ink-soft">
+              A couple of those projects went on to win Best Hardware Hack at
+              HopperHacks and Best Use of Snowflake API at SBU Hacks. I&apos;ve
+              also co-authored a paper on diffusion models for quantum
+              trajectory reversal. I like projects that deal with the
+              physical world, not just data — sensors, cameras, hardware.
+              Open to software and ML engineering roles.
             </p>
             <SignalTrace />
             <div className="flex flex-wrap items-center gap-4 pt-2">
