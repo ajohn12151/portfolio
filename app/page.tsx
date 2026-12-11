@@ -33,7 +33,10 @@ import {
   SiMediapipe,
   SiElevenlabs,
   SiGooglegemini,
+  SiGithub,
 } from "react-icons/si";
+import { FaAws, FaLinkedin } from "react-icons/fa6";
+import { RiOpenaiFill } from "react-icons/ri";
 import { FiPlay } from "react-icons/fi";
 import ThemeToggle from "./theme-toggle";
 import Reveal from "./reveal";
@@ -189,7 +192,7 @@ const skills: { category: string; items: Skill[] }[] = [
       { label: "NoSQL" },
       { label: "Redis", icon: SiRedis },
       { label: "Snowflake", icon: SiSnowflake },
-      { label: "AWS" },
+      { label: "AWS", icon: FaAws },
       { label: "Supabase", icon: SiSupabase },
       { label: "Docker", icon: SiDocker },
     ],
@@ -203,7 +206,7 @@ const skills: { category: string; items: Skill[] }[] = [
       { label: "Scikit-learn", icon: SiScikitlearn },
       { label: "MediaPipe", icon: SiMediapipe },
       { label: "Claude API", icon: SiClaude },
-      { label: "OpenAI API" },
+      { label: "OpenAI API", icon: RiOpenaiFill },
       { label: "Gemini API", icon: SiGooglegemini },
       { label: "Computer vision" },
       { label: "Multimodal systems" },
@@ -215,7 +218,7 @@ const skills: { category: string; items: Skill[] }[] = [
       { label: "GitHub Copilot", icon: SiGithubcopilot },
       { label: "Claude Code", icon: SiClaudecode },
       { label: "Cursor", icon: SiCursor },
-      { label: "OpenAI Codex" },
+      { label: "OpenAI Codex", icon: RiOpenaiFill },
       { label: "Windsurf", icon: SiWindsurf },
     ],
   },
@@ -432,7 +435,7 @@ export default function Home() {
                   aria-label="GitHub"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-ink-soft hover:border-accent/40 hover:text-accent"
                 >
-                  GH
+                  <SiGithub size={16} />
                 </a>
                 <a
                   href={contact.linkedin}
@@ -441,7 +444,7 @@ export default function Home() {
                   aria-label="LinkedIn"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-ink-soft hover:border-accent/40 hover:text-accent"
                 >
-                  in
+                  <FaLinkedin size={16} />
                 </a>
               </div>
             </div>
@@ -630,11 +633,23 @@ export default function Home() {
                 {contact.email}
               </a>
               <div className="flex items-center gap-4 text-sm text-ink-soft">
-                <a className="hover:text-accent" href={contact.github} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="flex items-center gap-2 hover:text-accent"
+                  href={contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <SiGithub size={15} />
                   github.com/ajohn12151
                 </a>
                 <span>·</span>
-                <a className="hover:text-accent" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="flex items-center gap-2 hover:text-accent"
+                  href={contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaLinkedin size={15} />
                   linkedin.com/in/alanjohn-cs
                 </a>
               </div>
