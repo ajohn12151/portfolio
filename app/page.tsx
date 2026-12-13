@@ -99,8 +99,9 @@ const projects = [
       "Backed by Supabase Auth + row-level security and Postgres Realtime for live, concurrent group sessions.",
       "CSE 416 Software Engineering team project at Stony Brook University, built with Mike, Josh, and Razin.",
     ],
-    image: "/wtw-poster.png",
+    image: "/WTW_poster_v2.png",
     video: null as string | null,
+    links: [{ label: "App Store", href: "https://apps.apple.com/us/app/wtw-whats-the-word/id6829039300" }],
   },
   {
     name: "WallSense",
@@ -115,6 +116,7 @@ const projects = [
     ],
     image: "https://img.youtube.com/vi/SA73YUYc4u4/hqdefault.jpg",
     video: "https://www.youtube.com/watch?v=SA73YUYc4u4",
+    links: [{ label: "Demo video", href: "https://www.youtube.com/watch?v=SA73YUYc4u4" }, { label: "GitHub", href: "https://github.com/ajohn12151/WallSense-" }],
   },
   {
     name: "SurveiLens",
@@ -129,6 +131,7 @@ const projects = [
     ],
     image: null,
     video: null as string | null,
+    links: [{ label: "Website", href: "https://survei-lens-website.vercel.app" }],
   },
   {
     name: "Speaking-First AI Language Tutor",
@@ -142,6 +145,7 @@ const projects = [
     ],
     image: null,
     video: null as string | null,
+    links: [{ label: "GitHub", href: "https://github.com/ajohn12151/french-tutor" }],
   },
   {
     name: "End-to-End Autonomous Driving",
@@ -154,6 +158,7 @@ const projects = [
     ],
     image: null,
     video: null as string | null,
+    links: [{ label: "GitHub", href: "https://github.com/ajohn12151/End-to-End-Autonomous-Driving-System" }],
   },
 ];
 
@@ -543,6 +548,21 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
+                  {p.links.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {p.links.map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-ink transition-opacity hover:opacity-85"
+                        >
+                          {l.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-auto flex flex-wrap gap-2 pt-2">
                     {p.stack.map((s) => (
                       <span
