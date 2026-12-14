@@ -28,7 +28,7 @@ export const stats = [
   { value: 3, suffix: "", label: "hackathon prizes", sub: "HopperHacks · SBU Hacks" },
   { value: 1, suffix: "", label: "arXiv paper", sub: "quant-ph · cs.LG" },
   { value: 200, suffix: "+", label: "students taught", sub: "TA, Data Structures" },
-  { value: 3, suffix: "", label: "apps you can try now", sub: "App Store · two web demos" },
+  { value: 4, suffix: "", label: "apps you can try now", sub: "App Store · Windows · two web demos" },
 ];
 
 export const principles = [
@@ -92,6 +92,11 @@ export const projects: Project[] = [
     ],
     stack: ["Rust", "Tauri 2", "React", "TypeScript", "ONNX Runtime", "FFmpeg", "GitHub Actions"],
     links: [
+      {
+        label: "Download for Windows",
+        href: "https://github.com/ajohn12151/surveilens-releases/releases/tag/v1.0.0",
+        primary: true,
+      },
       { label: "Hackathon site", href: "https://survei-lens-website.vercel.app" },
     ],
     media: { kind: "pipeline" },
