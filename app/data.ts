@@ -65,6 +65,8 @@ export type Project = {
   stack: string[];
   links: { label: string; href: string; primary?: boolean }[];
   media: Media;
+  /** Also show the drawn detection-pipeline diagram under the media. */
+  diagram?: boolean;
   badge?: string;
 };
 
@@ -99,7 +101,17 @@ export const projects: Project[] = [
       },
       { label: "Hackathon site", href: "https://survei-lens-website.vercel.app" },
     ],
-    media: { kind: "pipeline" },
+    media: {
+      kind: "gallery",
+      shots: [
+        {
+          src: "/projects/surveilens/multi-feed.jpg",
+          alt: "SurveiLens Desktop monitoring two feeds and raising a fight alert",
+          caption: "Two live feeds, pose skeletons and a fight alert with its reason",
+        },
+      ],
+    },
+    diagram: true,
   },
   {
     slug: "wallsense",
@@ -192,6 +204,12 @@ export const projects: Project[] = [
     media: {
       kind: "gallery",
       shots: [
+        {
+          src: "/projects/french-tutor/demo-poster.jpg",
+          video: "/projects/french-tutor/demo.mp4",
+          alt: "Walkthrough of the tutor: home screen, a core-words lesson and a sound-pairs drill",
+          caption: "Demo: core words and sound pairs, no API key needed",
+        },
         { src: "/projects/french-tutor/home.jpg", alt: "Tutor home screen with daily goal", caption: "Home: daily goal and learning path" },
         { src: "/projects/french-tutor/core.jpg", alt: "Core words lesson card for the word ça", caption: "Core words: hear it, then say it" },
         { src: "/projects/french-tutor/pairs.jpg", alt: "Sound pairs listening drill", caption: "Sound pairs: train your ear" },

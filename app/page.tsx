@@ -339,6 +339,7 @@ function ProjectCase({ p, i }: { p: Project; i: number }) {
           <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
             <div className="flex flex-col gap-4 lg:sticky lg:top-28">
               <ProjectMedia media={p.media} name={p.name} />
+              {p.diagram && <PipelineDiagram />}
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {p.metrics.map((m) => (
                   <div key={m.label} className="rounded-xl border border-border bg-bg/40 px-3 py-3">
