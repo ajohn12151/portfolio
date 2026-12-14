@@ -179,17 +179,6 @@ input:focus-visible {
 .hero-in > *:nth-child(5) { animation-delay: 0.45s; }
 .hero-in > *:nth-child(6) { animation-delay: 0.55s; }
 
-/* Detection box around the portrait */
-@keyframes scan {
-  0% { transform: translateY(-10%); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(1000%); opacity: 0; }
-}
-.scanline {
-  animation: scan 3.6s ease-in-out infinite;
-}
-
 @keyframes blink {
   50% { opacity: 0.25; }
 }

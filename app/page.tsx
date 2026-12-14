@@ -413,17 +413,6 @@ function Portrait() {
             className="object-cover object-center"
             priority
           />
-          {/* detection-box overlay, a nod to the CV work */}
-          <div className="pointer-events-none absolute inset-[10%_12%_6%_12%]">
-            <span className="absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent" />
-            <span className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent" />
-            <span className="absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-accent" />
-            <span className="absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-accent" />
-            <span className="absolute -top-7 left-0 rounded-md bg-accent px-2 py-0.5 font-mono text-[0.65rem] font-semibold text-accent-ink">
-              engineer · 0.99
-            </span>
-            <span className="scanline absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-transparent via-accent/25 to-transparent" />
-          </div>
         </div>
         <div className="flex items-center justify-between px-2 pb-1 pt-3 font-mono text-[0.7rem] text-ink-faint">
           <span className="flex items-center gap-1.5">
