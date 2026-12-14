@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from "react";
 export default function Reveal({
   children,
   className = "",
+  delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -22,14 +24,18 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${visible ? "is-visible" : ""} ${className}`}>
+    <div
+      ref={ref}
+      style={delay ? { animationDelay: `${delay}ms` } : undefined}
+      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+    >
       {children}
     </div>
   );

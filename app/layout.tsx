@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -12,10 +12,32 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+const description =
+  "Software engineer building on-device computer vision, LLM apps, ML in the browser and embedded sensing. CS at Stony Brook University. Open to software and ML engineering roles.";
+
 export const metadata: Metadata = {
-  title: "Alan John — Software Developer",
-  description:
-    "Portfolio of Alan John: software developer, CS student at Stony Brook University.",
+  metadataBase: new URL("https://portfolio-eight-coral-60.vercel.app"),
+  title: "Alan John | Software & ML Engineer",
+  description,
+  openGraph: {
+    title: "Alan John | Software & ML Engineer",
+    description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alan John | Software & ML Engineer",
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08080a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -32,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

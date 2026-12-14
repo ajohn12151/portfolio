@@ -7,7 +7,11 @@ export default function ThemeToggle() {
   const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
-    setIsLight(document.documentElement.getAttribute("data-theme") === "light");
+    const sync = () =>
+      setIsLight(document.documentElement.getAttribute("data-theme") === "light");
+    sync();
+    window.addEventListener("themechange", sync);
+    return () => window.removeEventListener("themechange", sync);
   }, []);
 
   function toggle() {
