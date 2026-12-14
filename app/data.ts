@@ -12,38 +12,14 @@ export const nav = [
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
-  { href: "#recognition", label: "Recognition" },
   { href: "#contact", label: "Contact" },
 ];
 
-export const heroPhrases = [
-  "computer vision that runs on a laptop.",
-  "a voice tutor built on the Claude API.",
-  "WiFi sensing that sees through walls.",
-  "a neural net that steers a car.",
-  "an app that's live on the App Store.",
-];
-
 export const stats = [
-  { value: 3, suffix: "", label: "hackathon prizes", sub: "HopperHacks · SBU Hacks" },
-  { value: 1, suffix: "", label: "arXiv paper", sub: "quant-ph · cs.LG" },
-  { value: 200, suffix: "+", label: "students taught", sub: "TA, Data Structures" },
-  { value: 4, suffix: "", label: "apps you can try now", sub: "App Store · Windows · two web demos" },
-];
-
-export const principles = [
-  {
-    title: "Ship the whole thing",
-    body: "Model, backend, UI and the installer or deploy that puts it in someone's hands. A Rust desktop app with an NSIS installer, a TensorFlow.js port of a Keras model, an app on the App Store.",
-  },
-  {
-    title: "Measure honestly",
-    body: "Baselines next to results, false-positive controls written down, and an independent review pass before content ships. If 'always drive straight' beats the model on one metric, the README says so.",
-  },
-  {
-    title: "Work with the physical world",
-    body: "ESP32 boards reading WiFi channel state, webcams and RTSP cameras, microphones. Software that has to cope with noisy sensors and real people, not just clean datasets.",
-  },
+  { value: "3", label: "Hackathon prizes" },
+  { value: "1", label: "Paper on arXiv" },
+  { value: "200+", label: "Students taught as a TA" },
+  { value: "4", label: "Apps you can try today" },
 ];
 
 export type Media =
@@ -88,7 +64,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Rust (Tauri 2) backend runs RTMO-s pose, a D-FINE weapon detector and an X3D-M fight classifier behind an IoU tracker and a rule-based event engine.",
-      "False-positive control is designed in: k-of-n frame voting, hold times, EMA smoothing and cooldowns, and every alert carries a one-line reason saying which rule fired.",
+      "To keep false alarms down it uses k-of-n frame voting, hold times, EMA smoothing and cooldowns. Every alert says which rule fired.",
       "Captures any window through Windows Graphics Capture, so it works on top of existing camera software. CI builds and publishes the installer on each tagged release.",
       "The hackathon version (React + FastAPI + Gemini + Snowflake) won Best Use of Snowflake API and Best Use of NeuralSeek at SBU Hacks 2025.",
     ],
@@ -157,7 +133,7 @@ export const projects: Project[] = [
     highlights: [
       "Training pipeline with steering-histogram balancing, three-camera recovery labels and on-the-fly augmentation, fed by generators so the dataset never has to fit in memory.",
       "Re-implemented the preprocessing (crop, YUV, reflect-101 blur, half-pixel resize) in tensor ops so the browser model matches Keras to 0.08° on average.",
-      "Reports results honestly against an 'always straight' baseline on a held-out clip, and explains why correlation is the better signal for keyboard-steered data.",
+      "The README compares it with an 'always drive straight' baseline on a held-out clip and explains why correlation is the fairer measure for keyboard-steered data.",
     ],
     stack: ["Python", "TensorFlow / Keras", "TensorFlow.js", "OpenCV", "Flask-SocketIO", "Colab"],
     links: [
@@ -191,9 +167,9 @@ export const projects: Project[] = [
       { value: "0", label: "backend servers" },
     ],
     highlights: [
-      "Streaming conversation on the Claude API with a spoken CEFR placement test that escalates until you run out of road.",
+      "Streaming conversation on the Claude API with a spoken CEFR placement test that keeps getting harder until it finds your level.",
       "Progress lives in SQLite compiled to WASM and saved in IndexedDB, so it deploys as a static site that costs nothing to host.",
-      "851 French and 873 Spanish core words each checked entry by entry by an independent review pass before shipping, so the no-key lessons work out of the box.",
+      "All 851 French and 873 Spanish core words were checked one by one in a separate review pass, so the lessons work without an API key.",
       "Pluggable LanguagePack and SpeechProvider abstractions; Mandarin and Hindi are planned.",
     ],
     stack: ["Next.js", "TypeScript", "Claude API", "SQLite (WASM)", "Web Speech API", "FSRS"],
@@ -225,7 +201,7 @@ export const projects: Project[] = [
     context: "CSE 416 Software Engineering · with Mike, Josh and Razin",
     badge: "On the App Store",
     summary:
-      "Turns a group chat's endless 'what do you want to do?' into a structured flow: start a Pick, swipe Yes / Maybe / No on a shared pool of nearby spots, and land on one plan everyone's down for.",
+      "Turns a group chat's 'what do you want to do?' into a quick flow: start a Pick, swipe Yes / Maybe / No on a shared pool of nearby spots, and land on one plan everyone's down for.",
     metrics: [
       { value: "iOS", label: "shipped to the App Store" },
       { value: "4", label: "engineers" },
@@ -256,8 +232,8 @@ export const timeline = [
     org: "NourishAI · Stony Brook University",
     date: "Jan 2025 – Present",
     bullets: [
-      "Architected and shipped a full-stack platform that helps people find free medical clinics, using geolocation lookups over structured provider datasets.",
-      "Designed FastAPI services and REST APIs for clinic search, eligibility logic and LLM-based user guidance; containerized with Docker and covered by integration tests for reliable releases.",
+      "Built and shipped a full-stack platform that helps people find free medical clinics, using geolocation lookups over structured provider datasets.",
+      "Designed FastAPI services and REST APIs for clinic search, eligibility logic and LLM-based user guidance; containerized with Docker and covered by integration tests.",
     ],
     tags: ["FastAPI", "Docker", "LLMs", "REST"],
   },

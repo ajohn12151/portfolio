@@ -1,24 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const description =
-  "Software engineer building on-device computer vision, LLM apps, ML in the browser and embedded sensing. CS at Stony Brook University. Open to software and ML engineering roles.";
+  "Software and ML engineer finishing a CS degree at Stony Brook University. On-device computer vision, LLM apps, ML in the browser and embedded sensing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-eight-coral-60.vercel.app"),
@@ -37,24 +28,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#0b0b0b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${mono.variable} h-full antialiased`}
-    >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="en" className={`${archivo.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,83 +1,70 @@
 /**
- * SurveiLens Desktop's detection pipeline drawn as a live diagram:
- * video source → three on-device models → tracker → event engine → alerts.
- * Used until screenshots of the app are added.
+ * SurveiLens Desktop's detection pipeline: video source → three on-device
+ * models → tracker and event engine → alerts, with the rule behind each alert.
  */
 const models = [
-  { y: 40, label: "RTMO-s", sub: "people + 17 keypoints" },
-  { y: 100, label: "D-FINE weapon", sub: "gun · knife, every frame" },
-  { y: 160, label: "X3D-M", sub: "fight clip, ~1×/s" },
+  { y: 36, label: "RTMO-s", sub: "People and 17 keypoints" },
+  { y: 100, label: "D-FINE", sub: "Guns and knives, every frame" },
+  { y: 164, label: "X3D-M", sub: "Fight clip, about once a second" },
 ];
 
 const events = [
-  { label: "WEAPON", conf: "4/6", tone: "accent" },
-  { label: "FIGHT", conf: "2 clips", tone: "accent-2" },
-  { label: "FALL", conf: "1.5 s", tone: "accent-2" },
-  { label: "ZONE", conf: "3 s", tone: "ok" },
+  { label: "Weapon", rule: "4 of 6 frames" },
+  { label: "Fight", rule: "2 clips in a row" },
+  { label: "Fall", rule: "Down 1.5 s" },
+  { label: "Zone", rule: "Inside 3 s" },
 ];
+
+const F = "var(--font-archivo), Arial, sans-serif";
 
 export default function PipelineDiagram() {
   return (
     <figure className="flex flex-col gap-3">
-      <div className="relative overflow-x-auto rounded-2xl border border-border bg-bg-2 p-4">
-        <div className="bg-grid absolute inset-0 opacity-70" />
-        <svg viewBox="0 0 600 200" className="relative w-full min-w-[540px]" role="img" aria-labelledby="pl-title">
+      <div className="overflow-x-auto border-t border-rule pt-5">
+        <svg
+          viewBox="0 0 640 200"
+          className="w-full min-w-[560px]"
+          role="img"
+          aria-labelledby="pl-title"
+        >
           <title id="pl-title">
-            Video source feeds three ONNX models, then an IoU tracker and an event engine that raises alerts
+            Video source feeds three ONNX models, then an IoU tracker and an event engine that raises
+            weapon, fight, fall and zone alerts
           </title>
-          <defs>
-            <linearGradient id="pl-g" x1="0" x2="1">
-              <stop offset="0" stopColor="var(--accent)" />
-              <stop offset="1" stopColor="var(--accent-2)" />
-            </linearGradient>
-          </defs>
 
-          {/* source */}
-          <g>
-            <rect x="8" y="70" width="104" height="60" rx="10" fill="var(--panel)" stroke="var(--border-strong)" />
-            <circle cx="24" cy="86" r="3.5" fill="var(--accent)" className="blink" />
-            <text x="32" y="90" fontSize="9" fill="var(--ink-faint)" fontFamily="var(--font-mono)">LIVE</text>
-            <text x="18" y="108" fontSize="11" fill="var(--ink)" fontFamily="var(--font-display)">Source</text>
-            <text x="18" y="121" fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">cam · file · RTSP · window</text>
-          </g>
+          <g fontFamily={F}>
+            <text x="0" y="96" fontSize="15" fontWeight="700" fill="var(--ink)">Source</text>
+            <text x="0" y="114" fontSize="11" fill="var(--mute)">Webcam, file, RTSP</text>
+            <text x="0" y="128" fontSize="11" fill="var(--mute)">or any window</text>
 
-          {/* models */}
-          {models.map((m) => (
-            <g key={m.label}>
-              <path d={`M112 100 C 140 100, 140 ${m.y}, 168 ${m.y}`} stroke="url(#pl-g)" strokeWidth="1.5" fill="none" className="flow" />
-              <rect x="168" y={m.y - 20} width="150" height="40" rx="9" fill="var(--panel)" stroke="var(--border-strong)" />
-              <text x="180" y={m.y - 3} fontSize="11" fill="var(--ink)" fontFamily="var(--font-display)">{m.label}</text>
-              <text x="180" y={m.y + 11} fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">{m.sub}</text>
-              <path d={`M318 ${m.y} C 345 ${m.y}, 345 100, 372 100`} stroke="url(#pl-g)" strokeWidth="1.5" fill="none" className="flow" />
-            </g>
-          ))}
+            {models.map((m) => (
+              <g key={m.label}>
+                <path d={`M118 104 C 150 104, 150 ${m.y}, 182 ${m.y}`} stroke="var(--rule)" strokeWidth="1.5" fill="none" />
+                <rect x="182" y={m.y - 22} width="168" height="44" fill="var(--bg-2)" />
+                <text x="194" y={m.y - 3} fontSize="14" fontWeight="700" fill="var(--ink)">{m.label}</text>
+                <text x="194" y={m.y + 13} fontSize="11" fill="var(--mute)">{m.sub}</text>
+                <path d={`M350 ${m.y} C 380 ${m.y}, 380 100, 410 100`} stroke="var(--rule)" strokeWidth="1.5" fill="none" />
+              </g>
+            ))}
 
-          {/* tracker + engine */}
-          <g>
-            <rect x="372" y="64" width="112" height="72" rx="10" fill="var(--panel)" stroke="url(#pl-g)" strokeWidth="1.5" />
-            <text x="384" y="86" fontSize="11" fill="var(--ink)" fontFamily="var(--font-display)">Event engine</text>
-            <text x="384" y="101" fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">IoU tracker</text>
-            <text x="384" y="113" fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">k-of-n · hold · EMA</text>
-            <text x="384" y="125" fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">cooldowns</text>
-            <path d="M484 100 L 512 100" stroke="url(#pl-g)" strokeWidth="1.5" className="flow" />
-          </g>
+            <rect x="410" y="64" width="98" height="72" fill="var(--red)" />
+            <text x="422" y="90" fontSize="14" fontWeight="700" fill="#fff">Event</text>
+            <text x="422" y="107" fontSize="14" fontWeight="700" fill="#fff">engine</text>
+            <text x="422" y="125" fontSize="11" fill="#fff" opacity="0.85">IoU tracker</text>
+            <path d="M508 100 L 530 100" stroke="var(--red)" strokeWidth="2" />
 
-          {/* alerts */}
-          <g>
-            <rect x="512" y="40" width="80" height="120" rx="10" fill="var(--panel)" stroke="var(--border-strong)" />
-            <text x="522" y="58" fontSize="8" fill="var(--ink-faint)" fontFamily="var(--font-mono)">EVENTS</text>
             {events.map((e, i) => (
               <g key={e.label}>
-                <rect x="520" y={66 + i * 22} width="64" height="17" rx="4" fill={`color-mix(in srgb, var(--${e.tone}) 14%, transparent)`} />
-                <text x="525" y={78 + i * 22} fontSize="7.5" fill={`var(--${e.tone})`} fontFamily="var(--font-mono)">{e.label}</text>
-                <text x="580" y={78 + i * 22} fontSize="7" fill="var(--ink-faint)" textAnchor="end" fontFamily="var(--font-mono)">{e.conf}</text>
+                <line x1="530" x2="640" y1={30 + i * 44} y2={30 + i * 44} stroke="var(--rule)" />
+                <text x="538" y={50 + i * 44} fontSize="13" fontWeight="700" fill="var(--ink)">{e.label}</text>
+                <text x="538" y={64 + i * 44} fontSize="10.5" fill="var(--mute)">{e.rule}</text>
               </g>
             ))}
           </g>
         </svg>
       </div>
-      <figcaption className="font-mono text-xs text-ink-faint">
-        Detection pipeline: every model runs locally with ONNX Runtime and no frames leave the machine
+      <figcaption className="text-sm text-mute">
+        How it decides. Every model runs locally with ONNX Runtime and no frames leave the machine.
       </figcaption>
     </figure>
   );

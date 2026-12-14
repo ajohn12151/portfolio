@@ -13,7 +13,7 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
 
   return (
     <figure className="flex flex-col gap-3">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-bg-2">
+      <div className="relative aspect-[16/10] overflow-hidden bg-bg-2">
         {shot.video ? (
           <>
             <video
@@ -26,11 +26,8 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
               playsInline
               preload="metadata"
               aria-label={shot.alt}
-              className="h-full w-full animate-[fade-up_0.4s_ease-out] object-cover object-top"
+              className="h-full w-full object-cover object-top"
             />
-            <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.65rem] text-white backdrop-blur">
-              <span className="blink h-1.5 w-1.5 rounded-full bg-accent" /> DEMO
-            </span>
           </>
         ) : (
           <Image
@@ -38,15 +35,15 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
             src={shot.src}
             alt={shot.alt}
             fill
-            sizes="(min-width: 1024px) 600px, 92vw"
-            className="animate-[fade-up_0.4s_ease-out] object-cover object-top"
+            sizes="(min-width: 1240px) 900px, 92vw"
+            className="object-cover object-top"
           />
         )}
       </div>
       <figcaption className="flex items-center justify-between gap-3">
-        <span className="font-mono text-xs text-ink-faint">{shot.caption}</span>
+        <span className="text-sm text-mute">{shot.caption}</span>
         {shots.length > 1 && (
-          <span className="flex gap-1.5">
+          <span className="flex shrink-0 gap-1">
             {shots.map((s, j) => (
               <button
                 key={s.video ?? s.src}
@@ -54,10 +51,14 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
                 onClick={() => setI(j)}
                 aria-label={`Show: ${s.caption}`}
                 aria-pressed={i === j}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === j ? "w-6 bg-accent" : "w-1.5 bg-border-strong hover:bg-ink-faint"
-                }`}
-              />
+                className="group flex h-11 w-7 items-center justify-center"
+              >
+                <span
+                  className={`block h-[3px] w-full transition-colors ${
+                    i === j ? "bg-red" : "bg-rule group-hover:bg-mute"
+                  }`}
+                />
+              </button>
             ))}
           </span>
         )}
