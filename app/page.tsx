@@ -1,21 +1,51 @@
 import Image from "next/image";
+import type { IconType } from "react-icons";
+import {
+  SiC, SiClaude, SiClaudecode, SiCplusplus, SiCursor, SiDocker, SiElevenlabs, SiEspressif, SiExpo, SiFastapi, SiFlask,
+  SiGit, SiGithubactions, SiGithubcopilot, SiGnubash, SiGooglegemini, SiJavascript, SiLinux, SiMediapipe,
+  SiNextdotjs, SiNodedotjs, SiOnnx, SiOpencv, SiPostgresql, SiPython, SiPytorch, SiReact, SiRedis, SiRust,
+  SiScikitlearn, SiSnowflake, SiSqlite, SiSupabase, SiTailwindcss, SiTauri, SiTensorflow, SiTypescript, SiWindsurf,
+} from "react-icons/si";
+import { FaAws, FaJava } from "react-icons/fa6";
+import { RiOpenaiFill } from "react-icons/ri";
+import { TbSql } from "react-icons/tb";
 import Gallery from "./components/gallery";
 import PipelineDiagram from "./components/pipeline-diagram";
 import { awards, contact, nav, projects, stats, timeline, type Media, type Project } from "./data";
 
-const skills: { category: string; items: string[] }[] = [
-  { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++", "Rust", "SQL"] },
+type Skill = [label: string, icon?: IconType];
+
+const skills: { category: string; items: Skill[] }[] = [
+  {
+    category: "Languages",
+    items: [["Python", SiPython], ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Java", FaJava], ["C", SiC], ["C++", SiCplusplus], ["Rust", SiRust], ["SQL", TbSql]],
+  },
   {
     category: "AI and ML",
-    items: ["PyTorch", "TensorFlow", "ONNX Runtime", "OpenCV", "MediaPipe", "Scikit-learn", "Claude API", "OpenAI API", "Gemini API"],
+    items: [
+      ["PyTorch", SiPytorch], ["TensorFlow", SiTensorflow], ["ONNX Runtime", SiOnnx], ["OpenCV", SiOpencv], ["MediaPipe", SiMediapipe],
+      ["Scikit-learn", SiScikitlearn], ["Claude API", SiClaude], ["OpenAI API", RiOpenaiFill], ["Gemini API", SiGooglegemini],
+    ],
   },
   {
     category: "Apps and backend",
-    items: ["React", "Next.js", "React Native / Expo", "Tauri", "FastAPI", "Flask", "Node.js", "Tailwind CSS"],
+    items: [
+      ["React", SiReact], ["Next.js", SiNextdotjs], ["React Native / Expo", SiExpo], ["Tauri", SiTauri],
+      ["FastAPI", SiFastapi], ["Flask", SiFlask], ["Node.js", SiNodedotjs], ["Tailwind CSS", SiTailwindcss],
+    ],
   },
-  { category: "Data and cloud", items: ["PostgreSQL", "Supabase", "SQLite", "Redis", "Snowflake", "AWS", "Docker"] },
-  { category: "Tools and hardware", items: ["Git", "GitHub Actions", "Linux", "Bash", "ESP32 and embedded C", "ElevenLabs"] },
-  { category: "AI coding tools", items: ["Claude Code", "Cursor", "GitHub Copilot", "OpenAI Codex", "Windsurf"] },
+  {
+    category: "Data and cloud",
+    items: [["PostgreSQL", SiPostgresql], ["Supabase", SiSupabase], ["SQLite", SiSqlite], ["Redis", SiRedis], ["Snowflake", SiSnowflake], ["AWS", FaAws], ["Docker", SiDocker]],
+  },
+  {
+    category: "Tools and hardware",
+    items: [["Git", SiGit], ["GitHub Actions", SiGithubactions], ["Linux", SiLinux], ["Bash", SiGnubash], ["ESP32 and embedded C", SiEspressif], ["ElevenLabs", SiElevenlabs]],
+  },
+  {
+    category: "AI coding tools",
+    items: [["Claude Code", SiClaudecode], ["Cursor", SiCursor], ["GitHub Copilot", SiGithubcopilot], ["OpenAI Codex", RiOpenaiFill], ["Windsurf", SiWindsurf]],
+  },
 ];
 
 /* ---------- pieces ---------- */
@@ -344,11 +374,20 @@ export default function Home() {
 
         {/* Skills */}
         <Section id="skills" label="Skills">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-3">
             {skills.map((g) => (
               <div key={g.category} className="border-t border-rule pt-3">
                 <h3 className="font-bold">{g.category}</h3>
-                <p className="mt-2 text-mute">{g.items.join(", ")}</p>
+                <ul className="mt-3 flex flex-col gap-2.5">
+                  {g.items.map(([label, Icon]) => (
+                    <li key={label} className="flex items-center gap-2.5 text-mute sm:gap-3">
+                      <span aria-hidden className="grid size-5 shrink-0 place-items-center text-ink">
+                        {Icon ? <Icon className="size-[18px]" /> : null}
+                      </span>
+                      {label}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
