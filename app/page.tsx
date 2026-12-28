@@ -366,7 +366,7 @@ export default function Home() {
               <p className="text-[15px] text-mute">2023 – 2027</p>
               <div>
                 <h3 className="wide text-[24px] font-extrabold leading-tight">B.S. Computer Science</h3>
-                <p className="mt-1 text-mute">Stony Brook University · GPA 3.6</p>
+                <p className="mt-1 text-mute">Stony Brook University</p>
               </div>
             </li>
           </ol>
@@ -394,7 +394,7 @@ export default function Home() {
         </Section>
 
         {/* Recognition */}
-        <Section id="recognition" label="Publications and awards">
+        <Section id="recognition" label="Awards">
           <ol className="flex flex-col">
             {awards.map((a, i) => (
               <li
@@ -402,17 +402,11 @@ export default function Home() {
                 className={`grid grid-cols-1 gap-2 py-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-8 ${i ? "border-t border-rule" : "pt-0"}`}
               >
                 <p className="text-[15px] text-mute">
-                  {a.date} · {a.kind}
+                  {a.date}
                 </p>
                 <div>
                   <h3 className="max-w-[48ch] text-[20px] font-bold leading-snug">
-                    {a.href ? (
-                      <a href={a.href} target="_blank" rel="noopener noreferrer" className="link">
-                        {a.title}
-                      </a>
-                    ) : (
-                      a.title
-                    )}
+                    {a.title}
                   </h3>
                   <p className="mt-1 text-mute">{a.detail}</p>
                 </div>

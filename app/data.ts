@@ -17,7 +17,7 @@ export const nav = [
 
 export const stats = [
   { value: "3", label: "Hackathon prizes" },
-  { value: "1", label: "Paper on arXiv" },
+  { value: "1", label: "App live on the App Store" },
   { value: "200+", label: "Students taught as a TA" },
   { value: "4", label: "Apps you can try today" },
 ];
@@ -256,13 +256,6 @@ export const timeline = [
 ];
 
 export const awards = [
-  {
-    kind: "Publication",
-    title: "The Feedback Hamiltonian is the Score Function: A Diffusion-Model Framework for Quantum Trajectory Reversal",
-    detail: "S. Dubey & A. John · arXiv:2604.21210 (quant-ph; cs.LG)",
-    date: "Apr 2026",
-    href: "https://arxiv.org/abs/2604.21210",
-  },
   {
     kind: "Award",
     title: "Best Hardware Hack",
